@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>مدرسة البشير</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ar</string>
+		<string>en</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>iq.edu.albashir.school</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>albashirschool</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>tg</string>
+		<string>whatsapp</string>
+		<string>tel</string>
+		<string>mailto</string>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>يحتاج تطبيق مدرسة البشير الابتدائية إلى الكاميرا لتصوير الواجبات المدرسية ومسح رموز الدخول.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>يحتاج تطبيق مدرسة البشير الابتدائية إلى الميكروفون لتسجيل وإرسال الرسائل الصوتية مع الأساتذة.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>يحتاج تطبيق مدرسة البشير الابتدائية إلى إذن حفظ الصور لحفظ بطاقات الدخول والملفات المدرسية في ألبوم الصور.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>يحتاج تطبيق مدرسة البشير الابتدائية إلى مكتبة الصور لإرفاق صور الواجبات والمستندات.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>book.fill</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>عرض ومتابعة الواجبات المنزلية</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>الواجبات البيتية</string>
+			<key>UIApplicationShortcutItemType</key>
+			<string>iq.edu.albashir.school.shortcut.homework</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>message.fill</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>المراسلة الفورية مع الأساتذة والإدارة</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>التواصل مع الأساتذة</string>
+			<key>UIApplicationShortcutItemType</key>
+			<string>iq.edu.albashir.school.shortcut.teacher_contact</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>chart.bar.fill</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>الاطلاع على سجل الدرجات الدراسي</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>الدرجات</string>
+			<key>UIApplicationShortcutItemType</key>
+			<string>iq.edu.albashir.school.shortcut.grades</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>bell.badge.fill</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>متابعة التبليغات المدرسية العاجلة</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>التبليغات العلمية</string>
+			<key>UIApplicationShortcutItemType</key>
+			<string>iq.edu.albashir.school.shortcut.academic_notifications</string>
+		</dict>
+	</array>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleDefault</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>WKAppBoundDomains</key>
+	<array>
+		<string>albashir-school.aghay8938.workers.dev</string>
+		<string>albashir-school.workers.dev</string>
+	</array>
+</dict>
+</plist>

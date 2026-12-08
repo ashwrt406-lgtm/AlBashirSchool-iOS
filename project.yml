@@ -1,0 +1,30 @@
+name: AlBashirSchool
+options:
+  bundleIdPrefix: iq.edu.albashir
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: ar
+  xcodeVersion: "15.4"
+
+targets:
+  AlBashirSchool:
+    type: application
+    platform: iOS
+    sources:
+      - path: AlBashirSchool
+        excludes:
+          - Resources/Info.plist
+    info:
+      path: AlBashirSchool/Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: iq.edu.albashir.school
+        MARKETING_VERSION: "1.0.1"
+        CURRENT_PROJECT_VERSION: "2"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        DEVELOPMENT_LANGUAGE: ar
+        SUPPORTS_MACCATALYST: NO

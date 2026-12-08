@@ -1,0 +1,81 @@
+name: Build iOS App (Simulator & Unsigned IPA)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-ios:
+    name: Build Simulator (.app.zip) & Unsigned (.ipa)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode environment
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Build Universal iOS Simulator (.app) for Appetize.io
+        run: |
+          xcodebuild \
+            -project AlBashirSchool.xcodeproj \
+            -scheme AlBashirSchool \
+            -sdk iphonesimulator \
+            -configuration Release \
+            -derivedDataPath build/simulator \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package Simulator .app.zip for Appetize.io
+        run: |
+          APP_DIR="build/simulator/Build/Products/Release-iphonesimulator"
+          test -d "$APP_DIR/AlBashirSchool.app"
+          file "$APP_DIR/AlBashirSchool.app/AlBashirSchool"
+          mkdir -p dist/simulator
+          (cd "$APP_DIR" && zip -r -y "$GITHUB_WORKSPACE/dist/simulator/AlBashirSchool-Simulator.app.zip" AlBashirSchool.app)
+          ls -lh dist/simulator/AlBashirSchool-Simulator.app.zip
+
+      - name: Build iOS Device Binary (Unsigned .app)
+        run: |
+          xcodebuild \
+            -project AlBashirSchool.xcodeproj \
+            -scheme AlBashirSchool \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package Unsigned .ipa
+        run: |
+          DEVICE_APP="build/device/Build/Products/Release-iphoneos/AlBashirSchool.app"
+          test -d "$DEVICE_APP"
+          rm -rf build/ipa
+          mkdir -p build/ipa/Payload dist/ipa
+          cp -R "$DEVICE_APP" build/ipa/Payload/
+          (cd build/ipa && zip -r -y "$GITHUB_WORKSPACE/dist/ipa/AlBashirSchool-unsigned.ipa" Payload)
+          ls -lh dist/ipa/AlBashirSchool-unsigned.ipa
+
+      - name: Upload Simulator Build (Appetize.io)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlBashirSchool-iOS-Simulator-Appetize
+          path: dist/simulator/AlBashirSchool-Simulator.app.zip
+          retention-days: 30
+
+      - name: Upload Unsigned IPA (Sideloadly / AltStore)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlBashirSchool-iOS-Unsigned-IPA
+          path: dist/ipa/AlBashirSchool-unsigned.ipa
+          retention-days: 30

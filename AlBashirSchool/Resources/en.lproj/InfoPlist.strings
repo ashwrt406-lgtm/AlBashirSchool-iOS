@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Al-Bashir School";
+"CFBundleName" = "Al-Bashir Primary School";
+"NSCameraUsageDescription" = "Al-Bashir Primary School uses the camera to capture homework photos and scan login QR codes.";
+"NSMicrophoneUsageDescription" = "Al-Bashir Primary School uses the microphone to record and send voice messages with teachers.";
+"NSPhotoLibraryUsageDescription" = "Al-Bashir Primary School accesses your photo library to attach homework images and school documents.";
+"NSPhotoLibraryAddUsageDescription" = "Al-Bashir Primary School needs permission to save student QR login cards and school files to your Photos library.";
